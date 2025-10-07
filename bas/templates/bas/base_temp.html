@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}S&S{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5 url('Ariana_Grande.png') no-repeat center top;
+      background-size: cover;
+    }
+
+    header {
+      background: white;background.png
+      border-bottom: 2px solid #ccc;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo h1 {background.png
+      font-size: 22px;
+      margin: 0;
+      font-weight: bold;
+      color: #e60000;
+    }
+
+    .logo span {
+      font-size: 20px;
+      color: #444;
+      margin-left: 10px;
+    }
+
+    .contacts {
+      text-align: right;
+      font-size: 14px;
+      color: #444;
+    }
+
+    nav {background.png
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      border-top: 1px solid #bbb;
+      border-bottom: 1px solid #bbb;
+    }
+
+    nav a {
+      display: block;
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #333;
+      border-right: 1px solid #bbb;
+      transition: background 0.3s;
+    }
+
+    nav a:last-child {
+      border-right: none;
+    }
+
+    nav a:hover {
+      background: #ddd;
+    }
+
+    main {
+      padding: 40px;background.png
+      text-align: center;
+      color: #666;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>S&S</h1>
+      <span>ПРОГРАМИ ТА СЕРВІС<br>IT-ІНТЕГРАТОР</span>
+    </div>
+    <div class="contacts">
+      <div>(044) 364-99-64</div>
+      <div><a href="mailto:info@go1ss.com.ua">ibackground.pngnfo@go1ss.com.ua</a></div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="">Головна</a>
+    <a href="">Про нас</a>
+    <a href="">Продукти</a>
+    <a href="">Послуги</a>
+    <a href="">Контакти</a>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

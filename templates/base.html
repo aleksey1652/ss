@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}S&S{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>S&S</h1>
+      <span>ПРОГРАМИ ТА СЕРВІС<br>IT-ІНТЕГРАТОР</span>
+    </div>
+    <div class="contacts">
+      <div>(044) 364-99-64</div>
+      <div><a href="mailto:info@go1ss.com.ua">info@go1ss.com.ua</a></div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="{% url 'index' %}">Головна</a>
+    <a href="{% url 'about' %}">Про нас</a>
+    <a href="{% url 'products' %}">Продукти</a>
+    <a href="{% url 'services' %}">Послуги</a>
+    <a href="{% url 'contacts' %}">Контакти</a>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

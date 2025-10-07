@@ -1,0 +1,31 @@
+{% extends 'bas/base.html' %}
+
+
+{% block content %}
+<div class="jump">
+{% if current_name %}
+<h4><a href="{% url 'dev_group' %}">Нашi розробки/ </a> {{current_name}}</h4>
+{% else %}
+<h4>Нашi розробки/</h4>
+{% endif %}
+</div>
+<div class="tables-wrapper">
+  <!-- Таблица категорий -->
+  <div class="table-categories">
+    <table>
+      <thead>
+        <tr><th></th></tr>
+      </thead>
+      <tbody>
+        {% for group in develop %}
+        <tr>
+          <td><a class="jump" href="{% url 'current_dev' group.pk %}">
+            {{ group.name }}</a>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tr><td><a class="jump" href="{% url 'dev_group' %}">Всi розробки</a></td></tr>
+    </table>
+  </div>
+</div>
+{% endblock %}

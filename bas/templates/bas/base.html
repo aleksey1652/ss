@@ -1,0 +1,322 @@
+{% load static %}
+
+{% load static our_fotos %}
+<!-- фото из админки, файл здесь: aboutus/templatetags/aboutus/our_fotos.py -->
+{% get_banner as banner %}
+<!-- def get_banner() тоже здесь: aboutus/templatetags/aboutus/our_fotos.py -->
+
+{% get_contacts as contacts %}
+<!-- def get_banner() тоже здесь: aboutus/templatetags/aboutus/our_fotos.py -->
+
+<style>
+  body {
+    background: url('{{ banner.fon.url }}') no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}S&S{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="container">
+
+  <!-- Картинка-шапка  -->
+
+  <header class="site-header">
+  <div class="logo">
+    {% if banner.head %}
+      <img src="{{ banner.head.url }}">
+    {% endif %}
+  </div>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a href="{% url 'main_page' %}">Головна</a>
+      <ul>
+        <li>
+          <a href="{% url 'us' 'Про_нас' %}">Про нас</a>
+        </li>
+        <li>
+         <a href="{% url 'us' 'Новини' %}">Новини</a>
+        </li>
+      </ul>
+      </li>
+      <li>
+        <a href="">Продукти BAS</a>
+        <ul>
+          <li>
+           <a href="{% url 'bas_price' %}">Прайс-лист</a>
+          </li>
+          {% for item in bas_main %}
+           <li><a href="{% url 'bas_products_current' item.pk %}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </li>
+      <li>
+        <a href="{% url 'kbs_pructs' %}">Продукти KBS</a>
+      </li>
+      <li><a href="https://legalsoft.ua/">Ліцензування</a></li>
+      <li>
+        <a href="#">Послуги</a>
+        <ul>
+          <li>
+            <a href="{% url 'advantages' %}">Переваги</a>
+          </li>
+          <li>
+           <a href="{% url 'service_list' 'Список_послуг' %}">Список послуг</a>
+          </li>
+          <li>
+           <a href="{% url 'price_itc' %}">Прайс ITC</a>
+          </li>
+          <li>
+           <a href="{% url 'service_list' 'Нашi послуги' %}">Нашi послуги</a>
+          </li>
+        </ul>
+      </li>
+      <li><a href="{% url 'dev_group' %}">Наші розробки</a></li>
+      <li><a href="{% url 'ss_hosting' %}">Хостинг S&S</a></li>
+      <li><a href="https://vchasno.ua">Вчасно</a></li>
+      <li><a href="{% url 'us' 'Контакти' %}">Контакти</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-actions">
+    <button class="btn-accent" type="button" id="openModal">
+      Цікавить автоматизація
+    </button>
+  </div>
+</header>
+
+  <div class="container-img">
+  {% if banner.other %}
+  <a href="{% url banner.other_link %}">
+    <img src="{{ banner.other.url }}" class="header-img active">
+  </a>
+  {% endif %}
+  {% if banner.other2 %}
+  <a href="{% url banner.other_link2 %}">
+    <img src="{{ banner.other2.url }}" class="header-img">
+  </a>
+  {% endif %}
+  {% if banner.other3 %}
+  <a href="{% url banner.other_link3 %}">
+    <img src="{{ banner.other3.url }}" class="header-img">
+  </a>
+  {% endif %}
+  </div>
+
+  <!-- модалка должна быть вне container -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Зворотній зв’язок</h2>
+      <form class="price-table form-table" method="post" action="{% url 'modal_form' %}">
+        {% csrf_token %}
+        <table>
+          <tr>
+            <td>Ім’я</td>
+            <td><input type="text" name="name" required></td>
+          </tr>
+          <tr>
+            <td>Телефон</td>
+            <td><input type="text" name="phone" required></td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td><input type="email" name="email" required></td>
+          </tr>
+          <tr>
+            <td>Повідомлення</td>
+            <td><textarea name="message" required></textarea></td>
+          </tr>
+          <tr>
+          <td colspan="2" style="text-align:center;">
+            <button type="submit">Надіслати</button>
+          </td>
+        </tr>
+        </table>
+      </form>
+    </div>
+  </div>
+
+  {% if messages %}
+<div class="modal" id="messagesModal" style="display: block;">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Повідомлення</h2>
+    {% for message in messages %}
+      <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+  <main>
+  {% block content %}
+  {% if us_text %}
+  <div class="product-detail">
+      {% for element in us_text %}
+          <div class="product-section">
+              {% if element.paragraph %}
+                  <h2 class="product-paragraph">{{ element.paragraph }}</h2>
+              {% endif %}
+
+              {% if element.content %}
+                  <div class="product-content">
+                      {{ element.content|safe }}
+                  </div>
+              {% endif %}
+          </div>
+      {% endfor %}
+  </div>
+  {% endif %}
+  {% endblock %}
+  </main>
+
+  <div class="footer">
+  <div class="footer-left">
+    <p class="demo-text" style="font-family: Georgia, serif;">
+    © 2025 ТОВ "ПРОГРАМИ ТА СЕРВІС"
+    </p>
+  </div>
+
+  <div class="footer-center">
+    <p class="demo-text" style="font-family: Georgia, serif;">
+    <a href="{% url 'bas_price' %}">Прайс</a></p>
+    <p class="demo-text" style="font-family: Georgia, serif;">
+    <a href="{% url 'bas_products' %}">Програмні продукти BAS</a></p>
+    <p class="demo-text" style="font-family: Georgia, serif;">
+    <a href="{% url 'service_list' 'Список_послуг' %}">Послуги</a></p>
+    <p class="demo-text" style="font-family: Georgia, serif;">
+    <a href="{% url 'dev_group' %}">Наші розробки</a></p>
+    <p class="demo-text" style="font-family: Georgia, serif;">
+    <a href="{% url 'ss_hosting' %}">Хостинг S&S</a></p>
+  </div>
+
+  <div class="footer-right">
+    {% if contacts %}
+    <div class="product-detail">
+        {% for element in contacts %}
+            <div class="product-section">
+                {% if element.paragraph %}
+                    <h2 class="product-paragraph">
+                      <p class="demo-text" style="font-family: Georgia, serif;">
+                        {{ element.paragraph }}
+                      </p>
+                      </h2>
+                {% endif %}
+
+                {% if element.content %}
+                    <div class="product-content">
+                        <p class="demo-text" style="font-family: Georgia, serif;">
+                          {{ element.content|safe }}
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+  </div>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Берём все price-таблицы (на случай, если их несколько)
+    document.querySelectorAll('.price-table').forEach(function(table){
+      // При клике внутри таблицы — проверяем, кликнули ли по строке категории
+      table.addEventListener('click', function (e) {
+        const groupRow = e.target.closest('tr.group-row');
+        if (!groupRow) return; // клик не по заголовку — игнор
+        const groupId = groupRow.dataset.group;
+        if (groupId === undefined) return;
+
+        // переключаем класс hidden у всех price-row для этой группы
+        table.querySelectorAll('.price-row[data-group="' + groupId + '"]').forEach(function(r){
+          r.classList.toggle('hidden');
+        });
+      });
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const wrapper = document.querySelector(".container-img");
+  const images = wrapper.querySelectorAll(".header-img");
+  let index = 0;
+  let interval;
+
+  function showNext() {
+    images[index].classList.remove("active");
+    index = (index + 1) % images.length;
+    images[index].classList.add("active");
+  }
+
+  // Запуск по умолчанию
+  interval = setInterval(showNext, 5000);
+
+  wrapper.addEventListener("mouseenter", () => {
+    clearInterval(interval); // останавливаем
+  });
+
+  wrapper.addEventListener("mouseleave", () => {
+    // возвращаем на первую и сбрасываем индекс
+    images.forEach(img => img.classList.remove("active"));
+    images[0].classList.add("active");
+    index = 0;
+
+    // перезапускаем
+    interval = setInterval(showNext, 5000);
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Берём все модалки на странице
+  const modals = document.querySelectorAll(".modal");
+
+  modals.forEach((modal) => {
+    const closeBtn = modal.querySelector(".close");
+
+    // Кнопка закрытия
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+    }
+
+    // Клик по фону (серой подложке)
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  });
+
+  // Привязка кнопки/картинки для открытия основной модалки (форма)
+  const openBtn = document.getElementById("openModal");
+  if (openBtn) {
+    openBtn.addEventListener("click", () => {
+      document.getElementById("modal").style.display = "block";
+    });
+  }
+
+  // Если нужно открывать вторую модалку из кода/сообщений
+  const openMsgBtn = document.getElementById("openModalMessage");
+  if (openMsgBtn) {
+    openMsgBtn.addEventListener("click", () => {
+      document.getElementById("modalMessage").style.display = "block";
+    });
+  }
+});
+
+
+  </script>
+</body>
+</html>

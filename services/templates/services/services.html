@@ -1,0 +1,70 @@
+{% extends 'bas/base.html' %}
+
+
+{% block content %}
+<div class="jump">
+  {% if current_name %}
+  <h4>Послуги /<a href="{% url 'service_list' 'Нашi послуги' %}"> {{ kind_id }} /</a> {{current_name}}</h4>
+  {% else %}
+  <h4>Послуги / {{ kind_id }}</h4>
+  {% endif %}
+
+</div>
+<div class="tables-wrapper">
+  <!-- Таблица категорий -->
+  <div class="table-categories">
+    <table>
+      <thead>
+        <tr><th>Список послуг</th></tr>
+      </thead>
+      <tbody>
+        {% for serv in services %}
+        {% if color %}
+        <tr class='color'>
+            <td><a class="jump" href="{% url 'current_serv' serv.pk %}">
+            {{ serv.name }}</a></td>
+        </tr>
+        {% else %}
+          <tr>
+            <td><a class="jump" href="{% url 'current_serv' serv.pk %}">
+              {{ serv.name }}</a>
+          </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+      <tr><td><a class="jump" href="{% url 'service_list' 'Нашi послуги' %}">Всi сервiси</a></td></tr>
+    </table>
+  </div>
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Найменування</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for serv in current %}
+    <tr class="group-row" data-group="{{ forloop.counter0 }}">
+      <td>{{ serv.name }}</td>
+    </tr>
+
+    {% for element in serv.list_ %}
+      <tr class="price-row" data-group="{{ forloop.parentloop.counter0 }}">
+        <td>
+          <div class="product-section">
+              {% if element.paragraph %}
+                  <h2 class="product-paragraph">{{ element.paragraph }}</h2>
+              {% endif %}
+              {% if element.content %}
+                  <div class="product-content">
+                      {{ element.content|safe }}
+                  </div>
+              {% endif %}
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

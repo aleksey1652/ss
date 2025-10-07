@@ -1,0 +1,268 @@
+{% extends 'bas/base.html' %}
+
+
+{% block content %}
+<div class="jump">
+  {% if current_table %}
+    <h4>Послуги /<a href="{% url 'price_itc' %}"> Прайс ITC /</a> {{current_table}}</h4>
+    {% else %}
+    <h4>Послуги / Прайс ITC</h4>
+  {% endif %}
+</div>
+
+<div class="tables-wrapper">
+
+  <!-- Таблица категорий -->
+<div class="table-categories">
+  <table>
+    <thead>
+      <tr><th>Прайс ITC</th></tr>
+    </thead>
+    <tbody>
+      {% for serv in dict_tuple %}
+        {% if serv.color %}
+        <tr class='color'>
+            <td><a class="jump" href="{% url 'current_table' serv.id_tab %}">
+            {{ serv.name }}</a></td>
+        </tr>
+        {% else %}
+        <tr>
+          <td><a class="jump" href="{% url 'current_table' serv.id_tab %}">
+            {{ serv.name }}</a>
+        </tr>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if itc %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Строк договору</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in itc %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.contract }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if itc_loyality %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th rowspan="3">Вид доступу до онлайн-сервісів</th>
+      <th colspan="4">Тривалість попереднього доступу до пакету онлайн-сервісів "ІТС ПРОФ"</th>
+    </tr>
+    <tr>
+      <th>до або після 8+4</th>
+      <th>6 міс.</th>
+      <th>3 міс.</th>
+      <th>1 міс.</th>
+    </tr>
+    <tr>
+      <th colspan="4">
+        Роздрібна ціна доступу до пакету онлайн-сервісів "ІТС ПРОФ"
+        за програмою лояльності, грн, з ПДВ 20%
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in itc_loyality %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash1 }}</td>
+        <td>{{ tab.cash2 }}</td>
+        <td>{{ tab.cash3 }}</td>
+        <td>{{ tab.cash4 }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if tech_support %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in tech_support %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if buh %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in buh %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if rdi %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in rdi %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if fredo %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in fredo %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if fredo_adv %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in fredo_adv %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if audit %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in audit %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if pactum %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in pactum %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if cloud %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in cloud %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if galus %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Вид доступудо онлайн-сервісів</th>
+      <th>Строк договору</th>
+      <th>Роздрібна ціна,грн, з ПДВ 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tab in galus %}
+      <tr class="price-row">
+        <td>{{ tab.name }}</td>
+        <td>{{ tab.contract }}</td>
+        <td>{{ tab.cash }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+</div>
+
+{% endblock %}

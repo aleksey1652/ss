@@ -1,0 +1,23 @@
+<form id="contactForm" method="post" action="{% url 'modal_form' %}" class="price-table form-table">
+  {% csrf_token %}
+  <table>
+    <tr>
+      <td>Ім’я</td>
+      <td>{{ form.name }}</td>
+    </tr>
+    <tr>
+      <td>Контактний телефон</td>
+      <td>{{ form.phone }}</td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td>{{ form.email }}</td>
+    </tr>
+    <tr>
+      <td colspan="2" style="text-align:center;">
+        <button type="submit">Відправити</button>
+      </td>
+    </tr>
+  </table>
+</form>
+<div id="formMessage"></div>

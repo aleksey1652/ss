@@ -1,0 +1,97 @@
+{% extends 'bas/base.html' %}
+
+
+{% block content %}
+<div class="jump">
+{% if current_name %}
+<h4><a href="{% url 'ss_hosting' %}">Хостинг S&S/ </a> {{current_name}}</h4>
+{% else %}
+<h4>Хостинг S&S/</h4>
+{% endif %}
+</div>
+<div class="tables-wrapper">
+  <!-- Таблица категорий -->
+  <div class="table-categories">
+    <table>
+      <thead>
+        <tr><th></th></tr>
+      </thead>
+      <tbody>
+        {% for group in hosting %}
+          {% if group.only_text %}
+          <tr>
+            <td><a class="jump" href="{% url 'ss_hosting_text' group.pk %}">
+              {{ group.title }}</a>
+          </tr>
+          {% else %}
+          {% if color %}
+          <tr class='color'>
+              <td><a class="jump" href="{% url 'hosting_pack' group.pk %}">
+              {{ group.title }}</a></td>
+          </tr>
+          {% else %}
+          <tr>
+            <td><a class="jump" href="{% url 'hosting_pack' group.pk %}">
+              {{ group.title }}</a>
+          </tr>
+          {% endif %}
+          {% endif %}
+        {% endfor %}
+      </tbody>
+      <tr><td><a class="jump" href="{% url 'ss_hosting' %}">Всi пакети</a></td></tr>
+    </table>
+  </div>
+  {% if current %}
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Тарифний пакет</th>
+      <th>1користувач</th>
+      <th>2користувач</th>
+      <th>3користувач</th>
+      <th>4користувач</th>
+      <th>5користувач</th>
+      <th>Кожний наступний користувач.Але не бiльше 10 загалом</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr class="price-row" data-group="{{ forloop.parentloop.counter0 }}">
+      <td colspan="7">Вартiсть сервiсу у грн без ПДВ на мiс</td>
+    </tr>
+    {% for price in current.main_hosting %}
+      <tr class="price-row" data-group="{{ forloop.parentloop.counter0 }}">
+        <td>{{ price.title }}</td>
+        <td>{{ price.one }}</td>
+        <td>{{ price.two }}</td>
+        <td>{{ price.three }}</td>
+        <td>{{ price.four }}</td>
+        <td>{{ price.five }}</td>
+        <td>{{ price.ten }}</td>
+      </tr>
+    {% endfor %}
+    <tr class="price-row" data-group="{{ forloop.parentloop.counter0 }}">
+      <td colspan="7">Додатковi сервiси</td>
+    </tr>
+    {% for price in current.advanced_hosting %}
+      <tr class="price-row" data-group="{{ forloop.parentloop.counter0 }}">
+        <td>{{ price.title }}</td>
+        <td>{{ price.one }}</td>
+        <td>{{ price.two }}</td>
+        <td>{{ price.three }}</td>
+        <td>{{ price.four }}</td>
+        <td>{{ price.five }}</td>
+        <td>{{ price.ten }}</td>
+      </tr>
+    {% endfor %}
+    {% for price in current.only_title %}
+      <tr class="price-row" data-group="{{ forloop.parentloop.counter0 }}">
+        <td colspan="7">{{ price.title }}</td>
+    </tr>
+    {% endfor %}
+
+  </tbody>
+</table>
+{% endif %}
+</div>
+{% endblock %}

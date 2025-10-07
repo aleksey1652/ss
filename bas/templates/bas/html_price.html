@@ -1,0 +1,95 @@
+{% extends 'bas/base.html' %}
+
+
+{% block content %}
+<div class="jump">
+{% if kind.price %}
+<h4><a href="{% url 'bas_price' %}">Прайс-лист /</a> {{ kind.group_name }}</h4>
+{% endif %}
+{% if kind.product %}
+<h4><a href="{% url 'bas_products' %}">Продукти /</a> {{ kind.group_name }}</h4>
+{% endif %}
+</div>
+
+<div class="tables-wrapper">
+  <!-- Таблица категорий -->
+  <div class="table-categories">
+    <table>
+      <thead>
+        {% if kind.price %}
+        <tr><th>Категорії прайсу</th></tr>
+        {% endif %}
+        {% if kind.product %}
+        <tr><th> Категорії товарiв </th></tr>
+        {% endif %}
+      </thead>
+      <tbody>
+        {% for group in bas %}
+        {% if color %}
+            <tr class='color'>
+               {% if kind.price %}
+               <td><a class="jump" href="{% url 'bas_groupprice_current' group.pk %}">
+                 {{ group.title }}</a>
+               </td>
+               {% endif %}
+               {% if kind.product %}
+               <td><a class="jump" href="{% url 'bas_products_current' group.pk %}">
+                 {{ group.title }}</a>
+               </td>
+               {% endif %}
+            </tr>
+        {% else %}
+        <tr>
+           {% if kind.price %}
+           <td><a class="jump" href="{% url 'bas_groupprice_current' group.pk %}">
+             {{ group.title }}</a>
+           </td>
+           {% endif %}
+           {% if kind.product %}
+           <td><a class="jump" href="{% url 'bas_products_current' group.pk %}">
+             {{ group.title }}</a>
+           </td>
+           {% endif %}
+        </tr>
+        {% endif %}
+        {% endfor %}
+        {% if kind.price %}
+        <tr><td><a class="jump" href="{% url 'bas_price' %}">Всi категорii</a></td></tr>
+        {% endif %}
+        {% if kind.product %}
+        <tr><td><a class="jump" href="{% url 'bas_products' %}">Всi категорii</a></td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+<table class="price-table">
+  <thead>
+    <tr>
+      <th>Найменування</th>
+      <th>Роздрібна ціна, грн з ПДВ</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for group in current %}
+    <tr class="group-row" data-group="{{ forloop.counter0 }}">
+      <td colspan="2">{{ group.title }}</td>
+    </tr>
+
+    {% for price in group.tags.all %}
+      <tr class="price-row" data-group="{{ forloop.parentloop.counter0 }}">
+        {% if kind.product %}
+        <td><a class="jump" href="{% url 'bas_products_text' price.pk group.pk %}">
+          {{ price.name }}</a>
+        </td>
+        {% endif %}
+        {% if kind.price %}
+        <td>{{ price.name }}</td>
+        {% endif %}
+        <td>{{ price.cash }}</td>
+      </tr>
+    {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

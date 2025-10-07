@@ -1,0 +1,652 @@
+/* ===== Базовые стили ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+
+  /* абсолютный путь к статикам
+  background: url("/static/images/front.jpg") ;
+  background-size: cover;
+}
+переделано - фото из админки, файл здесь: aboutus/templatetags/aboutus/our_fotos.py
+*/
+
+/* Центральный контейнер: 80% ширины, по центру, с тенью */
+.container {
+    width: 80%;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.4); /* белый с прозрачностью */
+    padding: 1px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-radius: 0 0 15px 15px;
+
+    /* Эффект стекла */
+    backdrop-filter: blur(10px);  /* размывает фон позади */
+    -webkit-backdrop-filter: blur(10px);
+
+    /* Тень и анимация */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+    /*transition: box-shadow 0.4s ease-in-out, transform 0.3s ease;
+    animation: fadeIn 0.8s ease-in-out; */
+}
+
+.container-img {
+  position: relative;
+  width: 100%;
+  height: 200px;   /* Задай фиксированную высоту под шапку */
+  overflow: hidden;
+}
+
+/* Общий стиль картинок */
+.header-img {
+  margin-top: 0;
+  position: absolute;   /* все накладываются друг на друга */
+  display: block;
+  width: 100%;
+  height: 100%;         /* картинка всегда занимает всю высоту */
+  object-fit: fill; /* искажает пропорции */
+  display: block;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* Активная картинка */
+.header-img.active {
+  opacity: 1;
+}
+
+/* Для переходов с карусельных картинок, работает с js(может и нет,проверить) */
+.container-img a { pointer-events: none; }
+.container-img a .header-img { pointer-events: none; }
+
+.container-img .header-img.active { pointer-events: auto; }
+
+.container-img2 {
+  position: relative;
+  width: 100%;
+  height: 200px;   /* Задай фиксированную высоту под шапку */
+  overflow: hidden;
+  /*border-radius: 15px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease,
+              filter 0.3s ease,
+              border 0.3s ease;*/
+  cursor: pointer;
+}
+
+
+/* Общий стиль картинок */
+.header-img2 {
+  position: relative;   /* все накладываются друг на друга */
+  display: block;
+  width: auto;
+  height: auto;         /* картинка всегда занимает всю высоту */
+  object-fit: contain;
+}
+
+/* Шапка */
+header {
+  background: transparent;   /* фон даёт контейнер */
+  border-bottom: 2px solid #ccc;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo { display: flex; align-items: center; }
+.logo h1 { font-size: 22px; margin: 0; font-weight: bold; color: #e60000; }
+.logo span { font-size: 20px; color: #444; margin-left: 10px; }
+.contacts { text-align: right; font-size: 14px; color: #444; }
+
+/* Контент */
+main { padding: 24px 0; color: #666; }
+
+/* ===== Мое (для "назад")доделать!!!===== */
+.jump h4 {
+
+  text-decoration: none;
+  border-left: 0; /* чтобы визуально слить с краями контейнера */
+  border-right: 0;
+  color: #555;
+  padding-left: 30px;
+}
+
+.jump h4 a:hover {
+  color: #000;           /* ещё темнее при наведении */
+  text-decoration: underline; /* можно вернуть подчёркивание при наведении */
+}
+
+a.jump {
+  color: #2c3e50;          /* базовый цвет */
+  text-decoration: none;   /* без подчёркивания */
+  font-weight: 500;        /* чуть выделен */
+  transition: color 0.3s ease, text-decoration 0.3s ease; /* плавный переход */
+}
+
+a.jump:hover {
+  color: #1a242f;          /* темнее при наведении */
+  text-decoration: underline;
+}
+
+.logo img {
+  height: 50px; /* ограничиваем по высоте */
+  width: auto;  /* чтобы не искажался */
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* или flex-start */
+  gap: 12px; /* немного пространства между блоками */
+}
+
+nav.main-nav {
+  display: flex;
+  flex: 1;             /* растянуть на всю доступную ширину */
+  justify-content: center; /* чтобы меню выровнялось по центру */
+  gap: 18px;
+  align-items: center;
+  margin-left: 0;       /* убери фиксированный margin */
+  padding-bottom: 10px;
+}
+
+nav.main-nav a{
+  color:#111827;
+  text-decoration:none;
+  padding:8px 6px;
+  font-weight:500;
+  border-radius:6px;
+  transition:all .15s ease;
+  font-size:15px;
+}
+nav.main-nav a:hover{
+  color:#1E3A8A;
+  background:rgba(30,58,138,0.06);
+}
+
+.header-actions{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding-right: 30px;
+}
+
+.btn-accent{
+  background: #EF4444;
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 6px 14px rgba(239,68,68,0.18);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn-accent:hover{ transform:translateY(-2px); box-shadow:0 10px 20px rgba(239,68,68,0.22); }
+
+/* ===== Навигационное меню ===== */
+nav {
+  background: transparent;
+  border: none;
+  margin-top: 12px;
+}
+
+/* Основной список меню */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex; /* горизонтальное меню */
+}
+
+/* Каждый пункт верхнего уровня */
+nav li {
+  flex: 1;
+  position: relative;
+}
+
+/* Ссылки верхнего уровня */
+nav a {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px 0;
+  text-decoration: none;
+  color: #333;
+  transition: color 0.25s ease;
+}
+
+nav a:hover {
+  color: #1E3A8A;
+}
+
+/* ===== Волна (если нужна) ===== */
+nav a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280%;
+  height: 280%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== Выпадающее меню ===== */
+nav ul ul {
+  display: block; /* 👈 теперь вертикально */
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: white;
+  border: none;
+  width: max-content;
+  z-index: 1000;
+  padding: 6px 0;
+  margin: 0;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), /* 👈 плавный "вылет" */
+    visibility 0s linear 0.35s;
+}
+
+/* Показываем подменю при наведении */
+nav ul li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    visibility 0s;
+}
+
+/* Пункты внутри подменю */
+nav ul ul li {
+  display: block;
+  width: 100%;
+}
+
+/* Ссылки подменю */
+nav ul ul a {
+  display: block;
+  padding: 8px 16px;
+  text-align: left;
+  white-space: nowrap;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Эффект при наведении */
+nav ul ul a:hover {
+  background: rgba(30, 58, 138, 0.08);
+  color: #1E3A8A;
+}
+
+
+
+.product-paragraph {
+  text-align: center; /* выравнивает текст и inline-элементы по центру */
+  margin: 0 auto;     /* если это блочный элемент — центрирует его */
+  padding-bottom: 10px;
+}
+
+.product-content {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ===== Таблица прайса ===== */
+.tables-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+/* Общий стиль таблиц */
+.tables-wrapper table {
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    font-size: 15px;
+    text-align: left;
+}
+
+/* подкатегории будут сразу свернуты
+.hidden {
+  display: none;
+}
+*/
+
+
+/* Заголовки */
+.tables-wrapper th {
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
+    text-transform: uppercase;
+    font-size: 14px;
+    border: none; /* убираем рамки */
+}
+
+/* Ячейки */
+.tables-wrapper td {
+    padding: 8px 12px;
+    border: none;                 /* убираем внешние рамки */
+    border-bottom: 1px solid #ddd; /* оставляем только разделители */
+}
+
+/* Наведение на строку */
+.tables-wrapper tr:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+/* Левая таблица (категории) */
+.table-categories {
+    flex: 0 0 250px;
+    padding-left: 10px;
+
+}
+
+/* Левая таблица (анимация пружинка) */
+.table-categories table {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease;
+
+}
+
+/* При наведении */
+.table-categories table:hover {
+    transform: scale(1.04) translateY(-6px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+}
+
+/* Эффект волны при наведении для лев таблицы*/
+.table-categories tr td{
+  position: relative;
+  overflow: hidden; /* волна не выходит за границы строки */
+  cursor: pointer;
+}
+
+.table-categories tr td::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(70, 130, 180, 0.25); /* голубая волна */
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+.table-categories tr td:hover::after {
+  width: 200%;
+  height: 200%;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* Правая таблица (товары/прайс) */
+.price-table {
+    flex: 1;
+    width: 100%;
+}
+
+
+/* Ячейки в прайсе */
+.price-table th,
+.price-table td {
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.1);  /* мягкая горизонтальная линия */
+    border-right: 1px solid rgba(0,0,0,0.05);  /* мягкая вертикальная линия */
+    padding: 10px 15px;
+}
+
+/* убираем рамку справа у последнего столбца */
+.price-table th:last-child,
+.price-table td:last-child {
+    border-right: none;
+}
+
+.price-table th {
+    background: #f2f2f2;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Зебра */
+.price-table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* для заливки строки-ячейки в альтернативный цвет выбранной категории(
+работает с парам color перед-йся в шаблон из current_table от services.views) */
+tr.color td {
+  background-color: rgba(70, 130, 180, 0.25);
+}
+
+/* Строка с категорией */
+.price-table .group-row td {
+    font-size: 16px;
+    font-weight: 700;
+    background: rgba(70, 130, 180, 0.25);
+    color: black;
+    padding: 12px 15px;
+    border-top: 2px solid #bbb;  /* оставляем только разделители */
+    border-bottom: 1px solid #bbb;
+}
+
+/* класс, скрывающий товарную строку */
+.price-row.hidden {
+  display: none;
+}
+
+
+.group-row { cursor: pointer; } /* подсказка, что строка кликабельна */
+
+/* Таблицы внутри контейнера */
+.container .price-table {
+  width: 100%;           /* занимает всю ширину контейнера */
+  border-collapse: collapse;
+  table-layout: fixed;    /* равномерное деление колонок */
+}
+
+.container .price-table th,
+.container .price-table td {
+  word-wrap: break-word;  /* перенос длинных слов */
+  white-space: normal;    /* разрешить переносы */
+  padding: 8px 10px;
+  text-align: left;
+}
+
+/* Адаптивное сужение контейнера на телефонах */
+@media (max-width: 900px) {
+  .container { width: 92%; padding: 16px 18px; }
+  nav ul { flex-wrap: wrap; }
+}
+
+.modal {
+  display: none; /* скрыто по умолчанию */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5); /* затемнение */
+  z-index: 1000; /* подложка */
+}
+
+/* активная модалка — включаем display:flex, центрируем контент */
+.modal.show {
+  display: flex;               /* важно: display меняется через класс */
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* центрируем */
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  z-index: 1001; /* поверх подложки */
+}
+
+
+* виден и "въезжает" при .show */
+.modal.show .modal-content {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* крестик */
+.modal .close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  transition: color .15s ease, transform .15s ease;
+}
+.modal .close:hover { color: #e74c3c; transform: rotate(12deg); }
+
+/* Кнопка отправки формы */
+.modal-content button[type="submit"] {
+  display: inline-block;
+  margin: 15px auto 5px auto;  /* сверху и снизу отступы, центрирование */
+  padding: 12px 28px;          /* размер кнопки */
+  font-size: 18px;             /* крупнее шрифт */
+  font-weight: bold;
+  color: #fff;
+  background: #e63946;         /* красный */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Ховер и клик */
+.modal-content button[type="submit"]:hover {
+  background: #d62828;         /* чуть темнее при наведении */
+  transform: scale(1.05);
+}
+.modal-content button[type="submit"]:active {
+  background: #b71c1c;         /* ещё темнее при клике */
+  transform: scale(0.97);
+}
+
+/* Общий стиль для инпутов */
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="tel"],
+.modal-content textarea {
+  width: 100%;              /* растягиваем на всю ширину ячейки */
+  padding: 10px;
+  border: none;             /* убираем рамку */
+  border-bottom: 2px solid #ccc; /* только нижняя линия */
+  outline: none;            /* убираем подсветку при фокусе */
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  background: transparent;  /* без белого фона */
+}
+
+/* При фокусе */
+.modal-content input:focus,
+.modal-content textarea:focus {
+  border-bottom: 2px solid #e63946; /* красная линия при фокусе */
+}
+
+/* Текстовое поле "Повідомлення" */
+.modal-content textarea {
+  min-height: 120px;   /* выше */
+  resize: vertical;    /* можно тянуть вниз */
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* три колонки */
+  align-items: start;
+
+
+
+  /* если хотите фон */
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+}
+
+.footer:hover {
+  background: rgba(70, 130, 180, 0.25)
+}
+
+.footer-left {
+  padding-top: 30px;
+  margin-left: 10px;
+  text-align: left;
+  font-weight: bold;
+  color: #666;
+}
+
+.footer-center {
+  padding-top: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-center a {
+  text-decoration: none;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.footer-center p {
+  margin: 0;
+  padding: 10px;
+}
+
+.footer-center a:hover {
+  color: #e63946; /* подсветка при наведении footer */
+}
+
+.footer-right {
+  padding-top: 20px;
+  text-align: right;
+  line-height: 1.5;
+  color: #666;
+}
+
+.demo-text {
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+}
